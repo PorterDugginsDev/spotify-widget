@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme: system light/dark via CSS custom properties */
+:root {
+  --widget-bg: 250 250 250;
+  --widget-surface: 255 255 255;
+  --widget-border: 229 231 235;
+  --widget-text: 17 24 39;
+  --widget-text-muted: 107 114 128;
+  --widget-accent: 29 185 84;
+  --widget-accent-hover: 30 215 96;
+  --widget-focus-ring: 59 130 246;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --widget-bg: 23 23 23;
+    --widget-surface: 38 38 38;
+    --widget-border: 64 64 64;
+    --widget-text: 243 244 246;
+    --widget-text-muted: 156 163 175;
+    --widget-accent: 30 215 96;
+    --widget-accent-hover: 48 233 117;
+    --widget-focus-ring: 96 165 250;
+  }
+}
+
+body {
+  background: rgb(var(--widget-bg));
+  color: rgb(var(--widget-text));
+  min-height: 100vh;
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid rgb(var(--widget-focus-ring));
+  outline-offset: 2px;
+}
+
+/* Range input thumb for volume */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(var(--widget-accent));
+  cursor: pointer;
+  border: 0;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(var(--widget-accent));
+  cursor: pointer;
+  border: 0;
+}
